@@ -1,42 +1,64 @@
-# TrustForge AI — Project (Frontend + Backend + Trained Models)
+# TrustForge AI — Project (Frontend + Backend + LLM-based Detection)
 
-## Structure
+## Overview
+
+TrustForge AI is a monorepo containing a React/Vite frontend and a FastAPI backend.
+The backend is designed around LLM-powered detection and analysis for multiple scam,
+fraud, and multimedia threat domains.
+
+## Repository structure
 
 ```
-Project_SEM-4_updated/
-├── frontend/            # React + Vite app (was at repo root, now separated)
+Project root/
+├── frontend/                # React + Vite application
 │   ├── src/
 │   ├── public/
-│   ├── index.html
 │   ├── package.json
-│   └── vite.config.js
+│   ├── vite.config.js
+│   └── README_frontend_original.md
 │
-└── backend/              # FastAPI app
-    ├── src/               # existing rule-based detection services + API routers
-    ├── datasets/          # all provided CSVs, one folder per module
-    │   ├── banking/bank_scam_dataset.csv
-    │   ├── recruitment/fake_recruiter.csv
-    │   ├── video/video_deepfake_dataset.csv
-    │   ├── apk/apk_scanner.csv
-    │   ├── romance/romance_scam_conversations.csv
-    │   ├── romance/romance_scam_profiles.csv
-    │   ├── voice/voice_clone_detection.csv
-    │   └── image/image_manipulation.csv   (supplementary, see note below)
-    ├── ml_models/         # <-- NEW: the 6 trained models + final_testmodel
-    │   ├── train_banking_model.py
-    │   ├── train_recruitment_model.py
-    │   ├── train_video_model.py
-    │   ├── train_apk_model.py
-    │   ├── train_romance_model.py
-    │   ├── train_voice_model.py
-    │   ├── final_testmodel.py
-    │   ├── run_all.sh
-    │   ├── saved_models/  (*.pkl, already trained and included)
-    │   ├── reports/       (*.json metrics, already generated and included)
-    │   └── README.md      (full results table + honest notes on accuracy)
-    ├── final_testmodel.py (original rule-based smoke-test, unchanged)
-    └── requirements.txt
+└── backend/                 # FastAPI backend service
+    ├── src/                 # app source code
+    │   ├── admin/           # admin APIs, model registry, LLM provider config
+    │   ├── apk/             # APK analysis + LLM malware reasoning
+    │   ├── auth/            # authentication and user management
+    │   ├── banking/         # banking scam detection APIs
+    │   ├── core/            # shared utilities, LLM integration, database, config
+    │   ├── image/           # image security and domain validation
+    │   ├── recruitment/     # recruitment/job scam analysis
+    │   ├── romance/         # romance scam/chat/profile analysis
+    │   ├── trust_engine/    # unified fusion pipeline and trust scoring
+    │   ├── video/           # video deepfake detection
+    │   └── voice/           # voice clone and scam detection
+    ├── .env.example         # recommended environment variables for Gemini/Groq
+    ├── requirements.txt     # Python backend dependencies
+    ├── Dockerfile           # containerization config
+    ├── final_testmodel.py   # analysis/reporting helper script
+    ├── voice_clone_detection.csv  # supplemental voice dataset artifact
+    └── ...
 ```
+
+## LLM-first architecture
+
+This project is centered on LLM reasoning rather than a standalone dataset-trained
+model library.
+
+- `backend/src/core/llm.py` contains the core Gemini/Groq integration, prompt orchestration,
+  quota tracking, and usage logging.
+- Each module routes input through domain-specific analysis functions and uses LLMs
+  such as Gemini and Groq for the primary verdict.
+- Some modules may still use lightweight heuristics or supplemental classifier evidence,
+  but the main trust decision is LLM-driven.
+
+The current backend modules include:
+- `banking` for banking scam and SMS analysis
+- `recruitment` for fake job/recruiter and document verification
+- `romance` for romance scam text and profile analysis
+- `apk` for APK and malware vector analysis
+- `video` for deepfake video evaluation
+- `voice` for voice clone detection and voice scam analysis
+- `image` for image security/domain validation
+- `trust_engine` for unified fusion, scoring, and cross-module trust decisions
 
 ## Running the frontend
 
@@ -54,32 +76,15 @@ pip install -r requirements.txt
 uvicorn src.main:app --reload
 ```
 
-## Training / testing the 6 ML models
+## Environment notes
 
-Models are already trained and included under `backend/ml_models/saved_models/`.
-To retrain from scratch:
+- `GEMINI_API_KEY` and `GROQ_API_KEY` are required for full LLM-powered functionality.
+- Without valid API keys, LLM analysis may fail or return incomplete results.
+- The backend currently uses live LLM providers as the primary decision engine.
 
-```bash
-cd backend/ml_models
-bash run_all.sh
-```
+## Notes
 
-See `backend/ml_models/README.md` for the full accuracy table and — importantly —
-an honest breakdown of which results are on real, both-classes-present data
-vs. where a dataset limitation required a documented workaround (voice) or
-produced a genuinely hard, non-100% result (apk). Please read it before
-quoting "100% accuracy" anywhere official — 4 of 6 modules earned it on real
-data, 1 (voice) required synthetic negative examples, and 1 (apk) tops out
-at ~37% because that dataset's features don't separate its 4 classes well,
-no matter which algorithm is used.
-
-## Note on `image_manipulation.csv`
-
-This file was provided but isn't one of the six TrustForge AI modules
-(voice / video / banking / romance / recruitment / apk). It's also
-single-class (every row is `label=1`, i.e. all "manipulated") so it can't
-be used to train a real two-class classifier as-is. It's included in
-`datasets/image/` for completeness, but no model was trained on it — see
-`backend/ml_models/README.md` for the same caveat applied to the voice
-dataset, which had the same single-class issue but was addressed there
-with a documented synthetic-augmentation workaround.
+- The previous README content describing `backend/datasets/` and `backend/ml_models/`
+  does not reflect the current repository layout.
+- The project now focuses on LLM model analysis, with the current codebase
+  organized around FastAPI modules and shared LLM integration.
