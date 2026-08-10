@@ -225,7 +225,9 @@ async def create_password_reset_otp(email: str) -> str:
         {"$set": {"otp": otp, "expires_at": expires_at}},
         upsert=True
     )
-    
+     print(f"\n{'='*50}")
+    print(f"🔑 SECURITY OTP FOR {email}: {otp}")
+    print(f"{'='*50}\n")
     # Attempt to actually send the email via SMTP if configured
     from src.core.config import get_settings
     settings = get_settings()
