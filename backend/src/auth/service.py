@@ -233,120 +233,116 @@ async def create_password_reset_otp(email: str) -> str:
     smtp_password = settings.SMTP_PASSWORD
     
     if smtp_email and smtp_password:
-        try:
-            msg = MIMEMultipart()
-            msg['From'] = f"TrustForge AI <{smtp_email}>"
-            msg['To'] = email
-            msg['Subject'] = "TrustForge AI - Password Reset Code"
-            
-            html_body = f"""
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <style>
-                    body {{
-                        font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-                        background-color: #060907;
-                        margin: 0;
-                        padding: 0;
-                    }}
-                    .container {{
-                        max-width: 600px;
-                        margin: 0 auto;
-                        padding: 40px 20px;
-                        background-color: #060907;
-                    }}
-                    .card {{
-                        background-color: #0D1411;
-                        border: 1px solid rgba(195, 170, 95, 0.2);
-                        border-radius: 16px;
-                        padding: 40px;
-                        text-align: center;
-                    }}
-                    .logo {{
-                        color: #ffffff;
-                        font-size: 24px;
-                        font-weight: 800;
-                        margin-bottom: 30px;
-                        letter-spacing: 0.5px;
-                    }}
-                    .logo span {{
-                        color: #C8A45A;
-                    }}
-                    .title {{
-                        font-size: 20px;
-                        font-weight: 600;
-                        margin-bottom: 15px;
-                        color: #ffffff;
-                    }}
-                    .text {{
-                        color: #B8C2BA;
-                        font-size: 15px;
-                        line-height: 1.6;
-                        margin-bottom: 30px;
-                    }}
-                    .otp-container {{
-                        background-color: #121A16;
-                        border: 1px solid rgba(195, 170, 95, 0.4);
-                        border-radius: 12px;
-                        padding: 20px 30px;
-                        margin: 30px 0;
-                        display: inline-block;
-                    }}
-                    .otp-code {{
-                        font-size: 36px;
-                        font-weight: 700;
-                        color: #C8A45A;
-                        letter-spacing: 8px;
-                        margin: 0;
-                    }}
-                    .footer {{
-                        margin-top: 40px;
-                        font-size: 13px;
-                        color: #555555;
-                        text-align: center;
-                    }}
-                </style>
-            </head>
-            <body>
-                <div class="container">
-                    <div class="card">
+        def _send_email_sync():
+            try:
+                msg = MIMEMultipart()
+                msg['From'] = f"TrustForge AI <{smtp_email}>"
+                msg['To'] = email
+                msg['Subject'] = "TrustForge AI - Password Reset Code"
+                
+                html_body = f"""
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body {{
+                            font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                            background-color: #060907;
+                            margin: 0;
+                            padding: 0;
+                        }}
+                        .container {{
+                            max-width: 600px;
+                            margin: 0 auto;
+                            padding: 40px 20px;
+                            background-color: #060907;
+                        }}
+                        .card {{
+                            background-color: #0D1411;
+                            border: 1px solid rgba(195, 170, 95, 0.2);
+                            border-radius: 16px;
+                            padding: 40px;
+                            text-align: center;
+                        }}
+                        .logo {{
+                            color: #ffffff;
+                            font-size: 24px;
+                            font-weight: 800;
+                            margin-bottom: 30px;
+                            letter-spacing: 0.5px;
+                        }}
+                        .logo span {{
+                            color: #C8A45A;
+                        }}
+                        .title {{
+                            font-size: 20px;
+                            font-weight: 600;
+                            margin-bottom: 15px;
+                            color: #ffffff;
+                        }}
+                        .text {{
+                            color: #B8C2BA;
+                            font-size: 15px;
+                            line-height: 1.6;
+                            margin-bottom: 30px;
+                        }}
+                        .otp-container {{
+                            background-color: #121A16;
+                            border: 1px solid rgba(195, 170, 95, 0.4);
+                            border-radius: 12px;
+                            padding: 20px 30px;
+                            margin: 30px 0;
+                            display: inline-block;
+                        }}
+                        .otp-code {{
+                            font-size: 36px;
+                            font-weight: 700;
+                            color: #C8A45A;
+                            letter-spacing: 8px;
+                        }}
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
                         <div class="logo">TrustForge <span>AI</span></div>
-                        <div class="title">Password Reset Verification</div>
-                        <div class="text">
-                            Hello,<br><br>
-                            We received a request to reset your password for your TrustForge AI account. 
-                            Please use the following verification code to complete the process.
+                        <div class="card">
+                            <h2 class="title">Password Reset Verification</h2>
+                            <div class="text">
+                                We received a request to reset your password. Enter the verification code below to securely reset your account credentials.
+                            </div>
+                            <div class="otp-container">
+                                <p class="otp-code">{otp}</p>
+                            </div>
+                            <div class="text" style="font-size: 13px; margin-bottom: 0;">
+                                This code will expire in 15 minutes.<br>
+                                If you did not request this password reset, please safely ignore this email.
+                            </div>
                         </div>
-                        <div class="otp-container">
-                            <p class="otp-code">{otp}</p>
-                        </div>
-                        <div class="text" style="font-size: 13px; margin-bottom: 0;">
-                            This code will expire in 15 minutes.<br>
-                            If you did not request this password reset, please safely ignore this email.
+                        <div class="footer">
+                            &copy; 2026 TrustForge AI Security Team. All rights reserved.
                         </div>
                     </div>
-                    <div class="footer">
-                        &copy; 2026 TrustForge AI Security Team. All rights reserved.
-                    </div>
-                </div>
-            </body>
-            </html>
-            """
-            
-            # Use 'html' MIME type for rich text formatting
-            msg.attach(MIMEText(html_body, 'html'))
-            
-            # Connect and send
-            server = smtplib.SMTP('smtp.gmail.com', 587)
-            server.starttls()
-            server.login(smtp_email, smtp_password)
-            server.send_message(msg)
-            server.quit()
-            print(f"[OK] Successfully sent OTP email to {email}")
-        except Exception as e:
-            print(f"[ERROR] Failed to send email to {email}: {e}")
-            
+                </body>
+                </html>
+                """
+                
+                # Use 'html' MIME type for rich text formatting
+                msg.attach(MIMEText(html_body, 'html'))
+                
+                # Connect and send with a strict timeout so it doesn't freeze the app
+                server = smtplib.SMTP('smtp.gmail.com', 587, timeout=10)
+                server.starttls()
+                server.login(smtp_email, smtp_password)
+                server.send_message(msg)
+                server.quit()
+                print(f"[OK] Successfully sent OTP email to {email}")
+            except Exception as e:
+                print(f"[ERROR] Failed to send email to {email}: {e}")
+                
+        # Run the synchronous email code in a background thread
+        import asyncio
+        asyncio.create_task(asyncio.to_thread(_send_email_sync))
+        
     return otp
 
 async def verify_password_reset_otp(email: str, otp: str) -> bool:
