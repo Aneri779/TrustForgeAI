@@ -1,0 +1,52 @@
+:root {
+  /* Color Palette */
+  --bg-primary: #060907;
+  --bg-secondary: #0D1411;
+  --card-bg: #0D1411;
+  --card-secondary: #121A16;
+  --border-gold: rgba(195, 170, 95, 0.18);
+  
+  --primary-gold: #C8A45A;
+  --dark-gold: #A67C2D;
+  --highlight-gold: #E9C97C;
+  --safe-green: #1A6B52;
+  --forest-green: #0F3E2E;
+  --accent-emerald: #3FCB89;
+  
+  --warning-gold: #D7A94A;
+  --danger-red: #EF4444;
+  
+  --text-white: #FFFFFF;
+  --text-secondary: #B8C2BA;
+  
+  /* Aurora Colors */
+  --aurora-dark-green: rgba(15, 62, 46, 0.25);
+  --aurora-forest-green: rgba(26, 107, 82, 0.2);
+  --aurora-gold-ray: rgba(200, 164, 90, 0.08);
+  
+  /* Spacing Grid (8px grid) */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  
+  /* Border Radii */
+  --radius-button: 12px;
+  --radius-input: 12px;
+  --radius-card: 16px;
+  --radius-chart: 16px;
+  --radius-dialog: 20px;
+  
+  /* Shadows */
+  --shadow-gold-glow: 0 10px 40px rgba(200, 164, 90, 0.12);
+  --shadow-emerald-glow: 0 10px 40px rgba(63, 203, 137, 0.12);
+  --shadow-red-glow: 0 10px 40px rgba(239, 68, 68, 0.12);
+  
+  /* Typography */
+  --font-heading: 'Space Grotesk', 'Cormorant Garamond', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+

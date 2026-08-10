@@ -1,0 +1,217 @@
+.processingPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-48) var(--space-16);
+  position: relative;
+  overflow: hidden;
+}
+
+.containerContent {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-32);
+  z-index: 10;
+}
+
+/* Radar Spinner */
+.radarWrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radarRing1 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px dashed rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.05);
+}
+
+.radarRing2 {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  border: 1px dashed rgba(139, 92, 246, 0.2);
+}
+
+.centerScanner {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-purple-glow);
+  overflow: hidden;
+}
+
+.fingerprintLogo {
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.4));
+}
+
+.scannerLine {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to bottom, var(--primary-purple), transparent);
+  box-shadow: 0 0 15px var(--primary-purple);
+  animation: scan-vertical 2s ease-in-out infinite alternate;
+}
+
+@keyframes scan-vertical {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* Titles */
+.textCenter {
+  text-align: center;
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-white);
+  margin-bottom: var(--space-8);
+}
+
+.subtext {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Progress Bar */
+.progressContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  width: 100%;
+}
+
+.progressBarTrack {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+  box-shadow: 0 0 10px var(--primary-purple);
+  width: 0%;
+  will-change: width;
+}
+
+.percentText {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-purple);
+  min-width: 45px;
+  text-align: right;
+}
+
+/* Models Checklist */
+.modelsSequence {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.sequenceCard {
+  padding: 14px 20px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 14px !important;
+  transition: all 0.3s ease;
+}
+
+.modelHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+
+.modelIcon {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+}
+
+.statusBox {
+  display: flex;
+  align-items: center;
+}
+
+.dotIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--glass-border);
+}
+
+/* Processing styles overrides */
+.pending {
+  opacity: 0.5;
+}
+
+.running {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+  background: rgba(139, 92, 246, 0.05) !important;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.1) !important;
+}
+.running .modelHeader {
+  color: var(--text-white);
+}
+.running .modelIcon {
+  color: var(--primary-purple);
+}
+
+.spinIcon {
+  font-size: 1.15rem;
+  color: var(--primary-purple);
+  animation: spinner 1s linear infinite;
+}
+
+@keyframes spinner {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.completed {
+  border-color: rgba(34, 197, 94, 0.2) !important;
+  background: rgba(34, 197, 94, 0.02) !important;
+}
+.completed .modelHeader {
+  color: var(--safe-green);
+}
+.completed .modelIcon {
+  color: var(--safe-green);
+}
+
+.checkIcon {
+  font-size: 1.25rem;
+  color: var(--safe-green);
+}

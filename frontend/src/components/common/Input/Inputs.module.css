@@ -1,0 +1,155 @@
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  margin-bottom: var(--space-16);
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.inputElement {
+  width: 100%;
+  padding: 28px var(--space-16) 10px;
+  background: var(--card-secondary);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-input);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  caret-color: #FFFFFF;
+}
+
+.inputElement::selection {
+  background: rgba(200, 164, 90, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.inputElement:focus {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 15px rgba(200, 164, 90, 0.25);
+  background: var(--card-secondary);
+}
+
+/* Chrome/WebKit Autofill Override */
+.inputElement:-webkit-autofill,
+.inputElement:-webkit-autofill:hover,
+.inputElement:-webkit-autofill:focus,
+.inputElement:-webkit-autofill:active {
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-box-shadow: 0 0 0px 1000px #121A16 inset !important;
+  box-shadow: 0 0 0px 1000px #121A16 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  border-color: var(--border-gold);
+}
+
+.inputElement:-webkit-autofill:focus {
+  border-color: var(--primary-gold);
+  -webkit-box-shadow: 0 0 0px 1000px #121A16 inset, 0 0 15px rgba(200, 164, 90, 0.25) !important;
+  box-shadow: 0 0 0px 1000px #121A16 inset, 0 0 15px rgba(200, 164, 90, 0.25) !important;
+}
+
+/* Floating Label Animation */
+.label {
+  position: absolute;
+  left: var(--space-16);
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, font-size 0.2s ease;
+}
+
+/* Move label up when focused or input is not empty */
+.inputElement:focus ~ .label,
+.inputElement:not(:placeholder-shown) ~ .label {
+  transform: translateY(-22px) scale(0.75);
+  color: var(--primary-gold);
+}
+
+.toggleBtn {
+  position: absolute;
+  right: var(--space-16);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+  padding: 4px;
+}
+
+.toggleBtn:hover {
+  color: var(--text-white);
+}
+
+/* Error and Success states */
+.error .inputElement {
+  border-color: var(--danger-red);
+}
+.error .inputElement:focus {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
+}
+.error .label {
+  color: var(--danger-red);
+}
+.errorMessage {
+  font-size: 0.8rem;
+  color: var(--danger-red);
+  padding-left: 4px;
+}
+
+.success .inputElement {
+  border-color: var(--safe-green);
+}
+.success .inputElement:focus {
+  box-shadow: 0 0 15px rgba(26, 107, 82, 0.25);
+}
+
+/* SearchBar Styles */
+.searchContainer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  background: var(--card-secondary);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 6px 12px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.searchFocused {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 12px rgba(200, 164, 90, 0.25);
+  background: var(--card-secondary);
+}
+
+.searchIcon {
+  color: var(--text-secondary);
+  margin-right: var(--space-8);
+  font-size: 1.1rem;
+}
+
+.searchInput {
+  background: none;
+  border: none;
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.searchInput::placeholder {
+  color: var(--text-secondary);
+}

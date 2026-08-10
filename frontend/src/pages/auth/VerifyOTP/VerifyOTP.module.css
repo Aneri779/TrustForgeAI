@@ -1,0 +1,360 @@
+/* VerifyOTP.module.css */
+.verifyPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px var(--space-16) var(--space-48) var(--space-16);
+  position: relative;
+  overflow: hidden;
+}
+
+.cardWrapper {
+  width: 100%;
+  max-width: 460px;
+  z-index: 10;
+  position: relative;
+}
+
+.cardGlowPulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 130%;
+  height: 130%;
+  background: radial-gradient(circle, rgba(200, 164, 90, 0.08) 0%, transparent 65%);
+  z-index: -1;
+  animation: pulseBackground 4s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes pulseBackground {
+  0% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.verifyCard {
+  padding: var(--space-48) var(--space-32) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.logoHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.emailIconWrapper {
+  margin-bottom: var(--space-16);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(200, 164, 90, 0.1);
+  border: 1px solid rgba(200, 164, 90, 0.2);
+  animation: pulseEmail 2.5s infinite ease-in-out;
+}
+
+.emailIcon {
+  font-size: 1.8rem;
+  color: var(--primary-gold);
+}
+
+@keyframes pulseEmail {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(200, 164, 90, 0);
+  }
+
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(200, 164, 90, 0.3);
+  }
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.actionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.otpGrid {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.otpInputContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.otpInput {
+  width: 60px;
+  height: 65px;
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #FFFFFF;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  caret-color: transparent;
+}
+
+.otpInput:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--primary-gold), 0 0 15px rgba(200, 164, 90, 0.4);
+  background: rgba(30, 30, 30, 0.8);
+}
+
+.otpInput.hasError {
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--danger-red), 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+.cursorBlink {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 30px;
+  background-color: var(--primary-gold);
+  animation: blink 1s step-end infinite;
+  pointer-events: none;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.errorAlert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--danger-red);
+  font-size: 0.85rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.errorIcon {
+  font-size: 1.1rem;
+}
+
+.resendRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+
+.resendText {
+  color: var(--text-secondary);
+}
+
+.resendBtn {
+  background: none;
+  border: none;
+  color: var(--primary-gold);
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.resendBtn:hover {
+  color: var(--highlight-gold);
+}
+
+.countdownContainer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.circularProgress {
+  transform: rotate(-90deg);
+  width: 20px;
+  height: 20px;
+}
+
+.circularProgress circle {
+  transition: stroke-dashoffset 1s linear;
+}
+
+.submitBtn {
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submitBtn:not(:disabled) {
+  animation: breathingGlow 3s infinite alternate;
+}
+
+@keyframes breathingGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(200, 164, 90, 0.2);
+  }
+
+  100% {
+    box-shadow: 0 0 20px rgba(200, 164, 90, 0.5);
+  }
+}
+
+.submitBtn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(200, 164, 90, 0.7);
+}
+
+.submitBtn:active {
+  transform: scale(0.97);
+}
+
+.loadingSpinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.backBtn {
+  width: 100%;
+}
+
+.successContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-32) 0;
+}
+
+.successBadge {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.15);
+  border: 2px solid rgba(34, 197, 94, 0.5);
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+  margin-bottom: var(--space-24);
+  position: relative;
+  color: #22c55e;
+}
+
+.successRipple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.2);
+  animation: expandRipple 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes expandRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+.successText {
+  color: var(--text-white);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Shake animation red glow */
+.shakeRed {
+  animation: errorGlow 0.5s ease-in-out;
+}
+
+@keyframes errorGlow {
+
+  0%,
+  100% {
+    box-shadow: none;
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.4);
+  }
+}
+
+/* Hide content left side to match existing layout logic */
+.leftContent {
+  /* Kept exactly as existing class logic */
+}
+
+.shieldWrapper {
+  /* Kept exactly as existing class logic */
+}
+

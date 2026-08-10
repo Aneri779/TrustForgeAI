@@ -1,0 +1,102 @@
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-button);
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.icon {
+  font-size: 1.15rem;
+}
+
+/* Primary Button Style */
+.primary {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #C8A45A 100%);
+  color: #060907;
+  box-shadow: 0 4px 20px rgba(200, 164, 90, 0.3);
+}
+
+.primary:hover:not(:disabled) {
+  box-shadow: 0 4px 30px rgba(200, 164, 90, 0.5);
+  filter: brightness(1.1);
+}
+
+/* Secondary Button Style */
+.secondary {
+  background: var(--card-secondary);
+  border: 1px solid rgba(195, 170, 95, 0.3);
+  color: var(--primary-gold);
+  backdrop-filter: blur(18px);
+}
+
+.secondary:hover:not(:disabled) {
+  background: rgba(200, 164, 90, 0.05);
+  border-color: var(--primary-gold);
+  box-shadow: 0 4px 20px rgba(200, 164, 90, 0.15);
+}
+
+/* Danger Button Style */
+.danger {
+  background: linear-gradient(135deg, var(--danger-red) 0%, #b91c1c 100%);
+  color: var(--text-white);
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+}
+
+.danger:hover:not(:disabled) {
+  box-shadow: 0 4px 30px rgba(239, 68, 68, 0.5);
+  filter: brightness(1.1);
+}
+
+/* Spinner Animation */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Ripple Animation */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

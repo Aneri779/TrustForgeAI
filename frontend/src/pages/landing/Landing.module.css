@@ -1,0 +1,1293 @@
+.landingPage {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+  /* navbar offset */
+  background-color: #060907;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Background & Aurora Styles */
+.backgroundContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  perspective: 1000px; /* For 3D grid effect */
+}
+
+/* ── Enterprise Cyber Grid ── */
+.cyberGrid {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 128, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 128, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: rotateX(60deg) translateZ(-200px);
+  animation: gridMove 20s linear infinite;
+  mask-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 70%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 70%);
+}
+
+@keyframes gridMove {
+  0% { transform: rotateX(60deg) translateZ(-200px) translateY(0); }
+  100% { transform: rotateX(60deg) translateZ(-200px) translateY(50px); }
+}
+
+/* ── Digital Waves & Mesh ── */
+.gradientMesh {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(200,164,90,0.02) 0%, transparent 60%);
+  filter: blur(80px);
+  animation: meshPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes meshPulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Neural Network SVGs */
+.neuralNetwork {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  z-index: 2;
+}
+
+/* Custom slowly moving Auroras */
+.auroraGreen {
+  position: absolute;
+  top: -10%;
+  left: -20%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(26, 107, 82, 0.15) 0%, transparent 70%);
+  filter: blur(120px);
+  animation: floatSlowly1 45s infinite alternate ease-in-out;
+}
+
+.auroraForest {
+  position: absolute;
+  top: 35%;
+  right: -10%;
+  width: 65%;
+  height: 65%;
+  background: radial-gradient(circle, rgba(15, 62, 70, 0.12) 0%, transparent 70%);
+  filter: blur(120px);
+  animation: floatSlowly2 50s infinite alternate ease-in-out;
+}
+
+.auroraGoldRay {
+  position: absolute;
+  bottom: -10%;
+  left: 20%;
+  width: 55%;
+  height: 55%;
+  background: radial-gradient(circle, rgba(200, 164, 90, 0.05) 0%, transparent 70%);
+  filter: blur(120px);
+  animation: floatSlowly3 40s infinite alternate ease-in-out;
+}
+
+@keyframes floatSlowly1 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  50% {
+    transform: translate(60px, 40px) scale(1.05);
+  }
+
+  100% {
+    transform: translate(-30px, 80px) scale(0.95);
+  }
+}
+
+@keyframes floatSlowly2 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  50% {
+    transform: translate(-80px, -40px) scale(0.95);
+  }
+
+  100% {
+    transform: translate(40px, 30px) scale(1.1);
+  }
+}
+
+@keyframes floatSlowly3 {
+  0% {
+    transform: translate(0px, 0px) scale(1.05);
+  }
+
+  50% {
+    transform: translate(40px, -30px) scale(0.98);
+  }
+
+  100% {
+    transform: translate(-40px, 15px) scale(1.05);
+  }
+}
+
+/* Star and Particle Styling */
+.star {
+  position: absolute;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background-color: rgba(200, 164, 90, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(200, 164, 90, 0.3));
+}
+
+/* Layout container */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-48);
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Section */
+.heroSection {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: var(--space-64) 0;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-64);
+  align-items: center;
+  width: 100%;
+}
+
+
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  align-items: flex-start;
+}
+
+.heroTitle {
+  font-family: 'Space Grotesk', 'Cormorant Garamond', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.goldEmeraldGradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #C8A45A 50%, #3FCB89 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.heroSubheadline {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.125rem;
+  color: #B8C2BA;
+  max-width: 580px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.heroBtns {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  margin-top: var(--space-8);
+  width: 100%;
+}
+
+/* Buttons Design */
+.primaryBtn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #060907;
+  background: linear-gradient(135deg, #A67C2D 0%, #C8A45A 100%);
+  border: none;
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 40px rgba(200, 164, 90, 0.12);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #C8A45A 0%, #E9C97C 100%);
+  box-shadow: 0 15px 45px rgba(200, 164, 90, 0.25);
+}
+
+.primaryBtn:active {
+  transform: translateY(0);
+}
+
+/* Ripple effect inside button */
+.ripple {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleAnimation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnimation {
+  to {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+.secondaryBtn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #C8A45A;
+  background: #060907;
+  border: 1px solid rgba(195, 170, 95, 0.3);
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.secondaryBtn:hover {
+  transform: translateY(-3px);
+  border-color: #C8A45A;
+  background: rgba(200, 164, 90, 0.05);
+  box-shadow: 0 0 20px rgba(200, 164, 90, 0.08);
+}
+
+.secondaryBtn:active {
+  transform: translateY(0);
+}
+
+/* Hero Right: Shield & Orbits */
+.heroRight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 600px;
+  position: relative;
+}
+
+.haloOrbitContainer {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.futuristicPlatform {
+  position: absolute;
+  bottom: 0px;
+  width: 240px;
+  height: 35px;
+  background: radial-gradient(ellipse at center, rgba(200, 164, 90, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(6px);
+  animation: platformPulse 4s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.staticMasonryGrid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  z-index: 15;
+  padding: 40px;
+}
+
+@keyframes platformPulse {
+  0% {
+    transform: scale(1) opacity(0.5);
+  }
+
+  100% {
+    transform: scale(1.1) opacity(0.9);
+  }
+}
+
+.emblemWrapper {
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.glowingShieldLogo {
+  filter: drop-shadow(0 0 25px rgba(200, 164, 90, 0.25));
+}
+
+.volumetricGlow {
+  position: absolute;
+  top: -15%;
+  left: -15%;
+  width: 130%;
+  height: 130%;
+  background: radial-gradient(circle, rgba(200, 164, 90, 0.08) 0%, transparent 65%);
+  filter: blur(15px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.orbitLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Halo ring rotating behind shield ── */
+.haloRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin-top: -110px;
+  margin-left: -110px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(200, 164, 90, 0.22);
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Second concentric halo */
+.haloRing::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1px solid rgba(63, 203, 137, 0.1);
+}
+
+/* Orbiting Card Wrapper & Positionings */
+.orbitCardWrapper {
+  position: absolute;
+  z-index: 15;
+  width: 130px;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  /* Orbit animation removed as per enterprise motion requirements */
+}
+
+/* Pause orbit on hover via class toggled by React */
+.orbitPaused {
+  animation-play-state: paused !important;
+}
+
+.orbitCardWrapper:hover {
+  z-index: 25;
+}
+
+.haloOrbitContainer:hover .orbitCardWrapper {
+  animation-duration: 110s;
+  /* Slows down orbit by ~20% (original 90s) */
+}
+
+@keyframes orbit {
+  0% { transform: translate(-50%, -50%); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+@keyframes orbitTablet {
+  0% { transform: translate(-50%, -50%); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+.orbitCard {
+  width: 110px;
+  height: 85px;
+  border-radius: 12px;
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), var(--shadow-gold-glow);
+}
+
+.orbitCardGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, rgba(200, 164, 90, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  z-index: -1;
+}
+
+.orbitCardIconBox {
+  font-size: 1.5rem;
+  color: #C8A45A;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.orbitCardLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  color: #B8C2BA;
+  text-align: center;
+  max-width: 78px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.orbitCard:hover {
+  background: #121A16;
+  border-color: rgba(200, 164, 90, 0.85);
+  box-shadow: 0 0 32px rgba(200, 164, 90, 0.55);
+  /* Framer Motion handles scale via whileHover */
+}
+
+.orbitCard:hover .orbitCardGlow {
+  opacity: 1;
+}
+
+/* Icon gold glow state (class applied by React on hover) */
+.orbitCardIconHovered {
+  color: #FFF1D0 !important;
+}
+
+/* Feature Section & Strip */
+.featureSection {
+  padding: var(--space-96) 0 var(--space-48) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.featureStrip {
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.18);
+  border-radius: 16px;
+  padding: var(--space-24);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.featureCard {
+  background: #121A16;
+  border: 1px solid rgba(195, 170, 95, 0.1);
+  border-radius: 12px;
+  padding: var(--space-32);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.featureGlow {
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: radial-gradient(circle at center, rgba(200, 164, 90, 0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.featureCard:hover {
+  background: #0D1411;
+  border-color: rgba(195, 170, 95, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(200, 164, 90, 0.08);
+}
+
+.featureCard:hover .featureGlow {
+  opacity: 1;
+}
+
+.featTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #C8A45A;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.01em;
+}
+
+.featDesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #B8C2BA;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Specialized AI Engines Section */
+.modelsSection {
+  padding: var(--space-96) 0;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(195, 170, 95, 0.1);
+}
+
+.modelsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--space-24);
+  margin-top: 40px;
+  align-items: stretch;
+}
+
+.modelDetailCard {
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.18);
+  border-radius: 12px;
+  padding: var(--space-32);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 220px;
+}
+
+.modelDetailCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.modelDetailCard:hover::before {
+  transform: scaleX(1);
+}
+
+.modelDetailCard:hover {
+  background: #121A16;
+  border-color: rgba(195, 170, 95, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(200, 164, 90, 0.08);
+}
+
+.modelIconContainer {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(200, 164, 90, 0.06);
+  border: 1px solid rgba(195, 170, 95, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-24);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  /* transform handled by Framer Motion (will-change: transform) */
+  will-change: transform;
+}
+
+.modelDetailCard:hover .modelIconContainer {
+  background: rgba(200, 164, 90, 0.15);
+  border-color: var(--primary-gold);
+  /* scale handled by Framer Motion animate */
+}
+
+.modelCardIcon {
+  font-size: 1.4rem;
+  color: var(--primary-gold);
+  transition: transform 0.3s ease;
+}
+
+.modelDetailCard:hover .modelCardIcon {
+  transform: scale(1.15);
+}
+
+.modelCardTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: var(--space-16);
+  transition: color 0.2s ease;
+}
+
+.modelDetailCard:hover .modelCardTitle {
+  color: var(--primary-gold);
+}
+
+.modelCardDescription {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #B8C2BA;
+  line-height: 1.6;
+  flex-grow: 1;
+  margin: 0;
+}
+
+/* Statistics Strip Section */
+.statsSection {
+  padding: var(--space-48) 0 var(--space-96) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.statsStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-32);
+}
+
+.statCard {
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.18);
+  border-radius: 12px;
+  padding: var(--space-32);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.statCardGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(200, 164, 90, 0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.statCard:hover {
+  background: #121A16;
+  border-color: rgba(195, 170, 95, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(200, 164, 90, 0.1);
+}
+
+.statCard:hover .statCardGlow {
+  opacity: 1;
+}
+
+.statValue {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #FFFFFF 0%, #C8A45A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.statLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #B8C2BA;
+  margin: 0;
+}
+
+/* Section Header Styles */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-64);
+}
+
+.sectionBadge {
+  color: #C8A45A;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border: 1px solid rgba(195, 170, 95, 0.3);
+  padding: 4px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: var(--space-16);
+  background: rgba(200, 164, 90, 0.05);
+}
+
+.sectionTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: var(--space-16);
+}
+
+.sectionSubtitle {
+  color: #B8C2BA;
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* How It Works Section styles */
+.howItWorksSection {
+  padding: var(--space-96) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.timelineWrapper {
+  position: relative;
+  margin-top: 80px;
+  padding: 0 var(--space-16);
+}
+
+.timelineBackgroundLine {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(195, 170, 95, 0.1);
+  z-index: 1;
+}
+
+.timelineProgressLine {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #A67C2D 0%, #C8A45A 50%, #3FCB89 100%);
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(200, 164, 90, 0.4);
+}
+
+/* Animated SVG draw line — overlays the background line */
+.timelineDrawSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-24);
+  position: relative;
+  z-index: 3;
+}
+
+.stepCardWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timelineNodeWrapper {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-24);
+}
+
+.timelineNode {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C8A45A;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stepIcon {
+  font-size: 1.35rem;
+  transition: transform 0.3s ease;
+}
+
+.activeNode {
+  border-color: #C8A45A;
+  color: #060907;
+  background: #C8A45A;
+  box-shadow: 0 0 20px rgba(200, 164, 90, 0.5);
+}
+
+.activeNode .stepIcon {
+  transform: scale(1.1);
+}
+
+.stepCard {
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.18);
+  border-radius: 12px;
+  padding: var(--space-24);
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+
+.activeStepCard {
+  border-color: rgba(200, 164, 90, 0.4);
+  background: #121A16;
+  box-shadow: 0 15px 35px rgba(200, 164, 90, 0.08);
+}
+
+.stepNumber {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #C8A45A;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.stepTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.stepDescription {
+  font-size: 0.85rem;
+  color: #B8C2BA;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+
+/* Responsiveness Adjustments */
+@media (max-width: 1200px) {
+  .heroTitle {
+    font-size: 3.8rem;
+  }
+
+  .heroSubheadline {
+    font-size: 1.05rem;
+  }
+
+  .haloOrbitContainer {
+    width: 440px;
+    height: 440px;
+  }
+
+  .orbitCardWrapper {
+    animation: orbitTablet 90s linear infinite;
+  }
+
+  .orbitCard {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+@media (max-width: 992px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-64);
+  }
+
+  .heroLeft {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroSubheadline {
+    max-width: 100%;
+  }
+
+  .heroBtns {
+    justify-content: center;
+  }
+
+  .featureStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statsStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-48);
+  }
+
+  .timelineBackgroundLine,
+  .timelineProgressLine {
+    display: none;
+  }
+
+  .modelsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 3.2rem;
+  }
+
+  .container {
+    padding: 0 var(--space-24);
+  }
+
+  .haloOrbitContainer {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: var(--space-32) 0;
+  }
+
+  .orbitCardWrapper {
+    position: static;
+    transform: none !important;
+    animation: none !important;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .orbitCard {
+    width: 100%;
+    height: 64px;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0 var(--space-20);
+    gap: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .orbitCardIconBox {
+    margin-bottom: 0;
+  }
+
+  .orbitCardLabel {
+    font-size: 0.75rem;
+    max-width: none;
+    text-align: left;
+  }
+
+  .orbitLines {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+
+  .heroBtns {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-16);
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+  }
+
+  .featureStrip {
+    grid-template-columns: 1fr;
+    padding: var(--space-16);
+  }
+
+  .statsStrip {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+
+  .glowingShieldLogo {
+    width: 130px;
+    height: 130px;
+  }
+
+  .modelsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   RADAR SCAN-LIGHT SWEEP
+   Two conic-gradient discs clipped to a narrow ring at the shield edge.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/*
+ * Shared geometry:
+ *   Container = 220 × 220 px, centered at top:50% left:50%.
+ *   Shield (LogoSVG size=180) radius ≈ 90 px from center.
+ *   Ring band: 85 px → 95 px (10 px wide, sits right at shield silhouette).
+ *
+ * Mask anatomy (radial-gradient):
+ *   0  – 82 px  → transparent  (shield interior, fully cut out)
+ *   82 – 86 px  → fade in      (soft inner edge, avoids hard cutoff)
+ *   86 – 94 px  → opaque black (the ring — only this band shows the beam)
+ *   94 – 98 px  → fade out     (soft outer edge)
+ *   98 – 110 px → transparent  (outside the shield, fully cut out)
+ *
+ * Conic-gradient anatomy (gold beam example):
+ *   0°  = top / 12 o'clock = leading edge (brightest)
+ *   Tapers to transparent by ~22°, then fully transparent for the
+ *   remaining 338°, so the "dark" arc has zero light leakage.
+ *
+ * @keyframes radarSpin:  LINEAR easing only.  No ease-in/ease-out.
+ *   Constant angular velocity = mechanical scanner feel.
+ *   3 s period = one full rotation every 3 seconds.
+ */
+
+/* ── Shared ring mask ────────────────────────────────────────────── */
+.radarSweepGold,
+.radarSweepTeal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+
+  /* Ring mask — clamp beam to 85–95 px radius band only */
+  -webkit-mask: radial-gradient(circle at center,
+    transparent       0,
+    transparent      82px,
+    rgba(0,0,0,0.75) 85px,
+    black            88px,
+    black            93px,
+    rgba(0,0,0,0.5)  96px,
+    transparent      100px
+  );
+  mask: radial-gradient(circle at center,
+    transparent       0,
+    transparent      82px,
+    rgba(0,0,0,0.75) 85px,
+    black            88px,
+    black            93px,
+    rgba(0,0,0,0.5)  96px,
+    transparent      100px
+  );
+
+  animation: radarSpin 3s linear infinite; /* ← LINEAR: no ease */
+}
+
+/* ── Primary emerald beam (formerly gold) ───────────────────────────────────────────── */
+.radarSweepGold {
+  z-index: 7; /* above haloRing (5), below emblemWrapper (10) */
+
+  /* Bright emerald leading edge at 0° (12 o'clock).
+     Tapers to transparent over 22°. 
+     Remaining 338° = pure transparent = zero bleed. */
+  background: conic-gradient(
+    from 0deg at center,
+    rgba(63, 203, 137, 1.00)  0deg,   /* Peak brightness - Emerald Green */
+    rgba(26, 150, 100, 0.78)  4deg,
+    rgba(15, 100, 70, 0.52)  8deg,
+    rgba(10, 60, 45, 0.28) 13deg,
+    rgba(5, 30, 25, 0.08) 18deg,
+    transparent                22deg,  /* fully faded */
+    transparent               360deg   /* rest of sweep = dark */
+  );
+
+  /* drop-shadow applies after mask → glow only on the arc strip,
+     NOT on the whole disc. Small radius = no lens flare. */
+  filter:
+    drop-shadow(0 0 2px rgba(63, 203, 137, 1.0))
+    drop-shadow(0 0 5px rgba(26, 150, 100, 0.65));
+}
+
+/* ── Teal secondary beam ─────────────────────────────────────────── */
+.radarSweepTeal {
+  z-index: 6; /* just below gold, still above haloRing */
+
+  /* "from 180deg" starts this beam at 6 o'clock → always 180° opposite
+     the gold beam. Since both animations run simultaneously with the same
+     duration, the 180° phase difference is permanent. */
+  background: conic-gradient(
+    from 180deg at center,
+    rgba( 63, 203, 137, 0.65)  0deg,   /* #3FCB89 — teal leading edge */
+    rgba( 26, 107,  82, 0.35)  6deg,
+    rgba( 15,  80,  60, 0.10) 11deg,
+    transparent                14deg,
+    transparent               360deg
+  );
+
+  filter: drop-shadow(0 0 3px rgba(63, 203, 137, 0.55));
+}
+
+/* ── Keyframe: constant angular velocity ─────────────────────────── */
+@keyframes radarSpin {
+  from { transform: rotate(  0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Mobile: hide beams when orbit is stacked (< 768 px) ─────────── */
+@media (max-width: 768px) {
+  .radarSweepGold,
+  .radarSweepTeal { display: none; }
+}
+
+/* ── prefers-reduced-motion: remove beams entirely ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .radarSweepGold,
+  .radarSweepTeal { display: none; }
+}
+
+/* About Us Section */
+
+.aboutUsSection {
+  padding: var(--space-96) 0;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(195, 170, 95, 0.1);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-32);
+  margin-top: 40px;
+}
+
+.aboutContentCard {
+  background: #0D1411;
+  border: 1px solid rgba(195, 170, 95, 0.18);
+  border-radius: 12px;
+  padding: var(--space-48);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.aboutContentCard:hover {
+  background: #121A16;
+  border-color: rgba(195, 170, 95, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(200, 164, 90, 0.08);
+}
+
+.aboutCardTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #C8A45A;
+  margin-bottom: var(--space-24);
+}
+
+.aboutCardText {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #B8C2BA;
+  line-height: 1.7;
+  margin-bottom: var(--space-16);
+}
+
+.aboutCardText:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutContentCard {
+    padding: var(--space-32);
+  }
+}

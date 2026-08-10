@@ -1,0 +1,77 @@
+.gaugeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-8) 0;
+}
+
+.gaugeWrapper {
+  position: relative;
+  width: 220px;
+  height: 220px; /* Increased height to accommodate spacing and texts comfortably */
+}
+
+.gaugeSvg {
+  display: block;
+}
+
+.needle {
+  position: absolute;
+  top: 30px; /* So bottom of needle is exactly at cy=110px pivot */
+  left: 108.5px; /* Center-aligned with cx=110px (108.5px + 1.5px half-width = 110px) */
+  width: 3px;
+  height: 80px;
+  background-color: var(--text-white);
+  border-radius: 4px;
+  transform-origin: bottom center;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+  will-change: transform;
+  z-index: 1; /* Stay behind the textCenter (z-index: 10) */
+}
+
+.textCenter {
+  position: absolute;
+  top: 136px; /* cy=110px (pivot center) + 8px (pivot radius) + 18px (required spacing) = 136px */
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10; /* Lower needle z-index to stay behind this text display */
+}
+
+.scoreNumber {
+  font-family: var(--font-heading);
+  font-size: 44px; /* 42-48px requested */
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.verdictLabel {
+  font-size: 16px; /* 16-18px requested */
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px; /* 1px requested */
+  margin-top: 12px; /* 12-16px spacing requested */
+  text-align: center;
+}
+
+/* Color schemes */
+.safeColor {
+  color: var(--safe-green);
+  text-shadow: 0 0 15px rgba(26, 107, 82, 0.4);
+}
+
+.warningColor {
+  color: var(--warning-orange);
+  text-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+
+.dangerColor {
+  color: var(--danger-red);
+  text-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}

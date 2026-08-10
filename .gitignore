@@ -1,0 +1,36 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+Test Sample/
+*.apk
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Build files
+dist/
+build/
+*.apk
+Test Sample/
+
+backend/backups/
+.env
+.env.*
+!.env.example
+*-service-account.json
+service-account*.json
+node_modules/
+

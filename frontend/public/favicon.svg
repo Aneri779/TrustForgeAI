@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="shieldGoldLight" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF1D0" />
+      <stop offset="50%" stop-color="#E9C97C" />
+      <stop offset="100%" stop-color="#C8A45A" />
+    </linearGradient>
+    <linearGradient id="shieldGoldDark" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8A45A" />
+      <stop offset="70%" stop-color="#A67C2D" />
+      <stop offset="100%" stop-color="#78561B" />
+    </linearGradient>
+    <linearGradient id="shieldGreenGrad" x1="50" y1="12" x2="50" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E8264" />
+      <stop offset="60%" stop-color="#0F4735" />
+      <stop offset="100%" stop-color="#081F16" />
+    </linearGradient>
+  </defs>
+  
+  <path
+    d="M50 12 L80 22 L80 50 C80 70, 62 84, 50 90 C38 84, 20 70, 20 50 L20 22 Z"
+    stroke="url(#shieldGoldLight)"
+    stroke-width="5"
+    fill="url(#shieldGreenGrad)"
+    stroke-linejoin="round"
+  />
+  
+  <path
+    d="M50 17 L75 25 L75 49 C75 66, 60 79, 50 84 C40 79, 25 66, 25 49 L25 25 Z"
+    stroke="url(#shieldGoldDark)"
+    stroke-width="1.5"
+    fill="none"
+    opacity="0.8"
+  />
+  
+  <path
+    d="M42 47 L31 51 L31 55 L37 53 L37 66 L42 61 Z"
+    fill="url(#shieldGoldLight)"
+  />
+  
+  <path
+    d="M58 47 L69 51 L69 55 L63 53 L63 66 L58 61 Z"
+    fill="url(#shieldGoldDark)"
+  />
+  
+  <path
+    d="M50 31 L31 38 L31 43 L45 41 L45 67 L50 73 Z"
+    fill="url(#shieldGoldLight)"
+  />
+  
+  <path
+    d="M50 31 L69 38 L69 43 L55 41 L55 67 L50 73 Z"
+    fill="url(#shieldGoldDark)"
+  />
+</svg>

@@ -1,0 +1,134 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--primary-purple);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  font-size: 2.1rem;
+  color: var(--text-white);
+  margin-top: 4px;
+}
+
+.desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: 0;
+}
+
+/* Stat grid */
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-24);
+}
+
+.statCard {
+  padding: var(--space-24) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardLabel {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.statCard h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-white);
+  margin-bottom: 4px;
+}
+
+.growthPositive {
+  font-size: 0.75rem;
+  color: var(--safe-green);
+  margin: 0;
+}
+
+.growthNegative {
+  font-size: 0.75rem;
+  color: var(--danger-red);
+  margin: 0;
+}
+
+.cardIcon {
+  font-size: 1.5rem;
+  color: var(--primary-purple);
+  opacity: 0.8;
+}
+
+/* Charts layouts */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: var(--space-24);
+}
+
+.chartCard {
+  padding: var(--space-24) !important;
+}
+
+.chartTitle {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-16);
+  color: var(--text-white);
+}
+
+.chartWrapper {
+  height: 240px;
+  position: relative;
+}
+
+.col2 {
+  grid-column: span 1;
+}
+
+.col3 {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+  .col3 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,192 @@
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start; /* Prevent top overflow on short screens */
+  justify-content: center;
+  padding: 80px var(--space-16) var(--space-48) var(--space-16);
+  position: relative;
+  overflow: hidden;
+}
+
+.cardWrapper {
+  width: 100%;
+  max-width: 440px;
+  z-index: 10;
+}
+
+.loginCard {
+  padding: var(--space-48) var(--space-32) !important;
+}
+
+.logoHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.logo {
+  filter: drop-shadow(0 0 12px rgba(200, 164, 90, 0.3));
+  margin-bottom: var(--space-16);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-white);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.optionsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  margin-bottom: var(--space-8);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox {
+  display: none;
+}
+
+.customCheck {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gold);
+  background: var(--card-secondary);
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.checkbox:checked + .customCheck {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 8px var(--primary-gold);
+}
+
+.checkbox:checked + .customCheck::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #060907;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.forgotLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgotLink:hover {
+  color: var(--primary-gold);
+}
+
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--danger-red);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: var(--space-8);
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: var(--space-8);
+}
+
+.orDivider {
+  display: flex;
+  align-items: flex-start;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin: var(--space-16) 0;
+}
+
+.orDivider::before,
+.orDivider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.orDivider span {
+  padding: 0 10px;
+}
+
+.googleBtn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.googleBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.signupPrompt {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: var(--space-24);
+  margin-bottom: 0;
+}
+
+.signupLink {
+  color: var(--primary-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.signupLink:hover {
+  color: var(--highlight-gold);
+  text-decoration: underline;
+}
+

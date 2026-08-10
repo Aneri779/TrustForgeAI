@@ -1,0 +1,318 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.emptyCard {
+  max-width: 500px;
+  margin: var(--space-64) auto;
+  text-align: center;
+  padding: var(--space-48) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* Breadcrumb header */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 550;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: color 0.2s;
+}
+
+.backBtn:hover {
+  color: var(--text-white);
+}
+
+.headerTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-20);
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--primary-purple);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  font-size: 2.1rem;
+  color: var(--text-white);
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-16);
+}
+
+/* Results Grid Layout */
+.resultsGrid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: var(--space-32);
+  align-items: flex-start;
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Gauge card */
+.gaugeCard {
+  padding: var(--space-32) !important;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  color: var(--text-white);
+  margin-bottom: var(--space-20);
+}
+
+.gaugeFlex {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--space-32);
+  flex-wrap: wrap;
+}
+
+.payloadDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 250px;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.detailRow:last-child {
+  border-bottom: none;
+}
+
+.detailLabel {
+  color: var(--text-secondary);
+}
+
+.detailVal {
+  color: var(--text-white);
+  font-weight: 600;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.divider {
+  border-top: 1px solid var(--glass-border);
+  margin: var(--space-24) 0;
+}
+
+.summaryBox h5 {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  color: var(--primary-purple);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-8);
+}
+
+.summaryBox p {
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Models Telemetry List */
+.modelsResultsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.sectionHeading {
+  font-size: 1.25rem;
+  color: var(--text-white);
+  margin: 0;
+}
+
+.modelsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.modelResultCard {
+  padding: var(--space-24) !important;
+}
+
+.modelCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-12);
+}
+
+.modelCardHeader h5 {
+  font-size: 1.1rem;
+  color: var(--text-white);
+  margin: 0;
+}
+
+.riskMarker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.reasonText {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-16);
+  line-height: 1.5;
+}
+
+/* Event timeline logs */
+.timelineCard {
+  padding: var(--space-24) !important;
+}
+
+.timeline {
+  position: relative;
+  padding: var(--space-8) 0;
+}
+
+.timelineLine {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--glass-border);
+}
+
+.timelineItem {
+  position: relative;
+  padding-left: var(--space-24);
+  margin-bottom: var(--space-20);
+}
+
+.timelineItem:last-child {
+  margin-bottom: 0;
+}
+
+.timelineDot {
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-purple);
+  box-shadow: 0 0 8px var(--primary-purple);
+}
+
+.timelineMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineTime {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 550;
+}
+
+.timelineText {
+  font-size: 0.85rem;
+  color: var(--text-white);
+  margin: 0;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* Security tips recommendations */
+.tipsCard {
+  padding: var(--space-24) !important;
+}
+
+.tipsCard h4 {
+  font-size: 1rem;
+  color: var(--text-white);
+  margin-bottom: var(--space-16);
+}
+
+.recommendations {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.recommendations li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  position: relative;
+  padding-left: var(--space-16);
+}
+
+.recommendations li::before {
+  content: '•';
+  color: var(--primary-purple);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.recommendations li.recDanger {
+  color: var(--danger-red);
+}
+
+.recommendations li.recDanger::before {
+  color: var(--danger-red);
+}
+
+@media (max-width: 1024px) {
+  .resultsGrid {
+    grid-template-columns: 1fr;
+  }
+}
